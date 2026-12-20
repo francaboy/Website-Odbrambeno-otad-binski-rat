@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Hronologija (timeline)
+   ========================================================================== */
+
+.hronologija {
+  background: var(--ugalj);
+  color: var(--bijela);
+  padding: 150px 0 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hronologija .sekcija-zaglavlje__uvod {
+  color: rgba(246, 243, 236, 0.62);
+}
+
+.vremenska-linija {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+/* centralna linija */
+.vremenska-linija::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(246, 243, 236, 0) 0,
+    rgba(246, 243, 236, 0.22) 80px,
+    rgba(246, 243, 236, 0.22) calc(100% - 80px),
+    rgba(246, 243, 236, 0) 100%
+  );
+}
+
+/* krupna godina preko linije */
+.vremenska-linija__godina {
+  position: relative;
+  text-align: center;
+  margin: 40px 0 70px;
+}
+
+.vremenska-linija__godina span {
+  display: inline-block;
+  background: var(--ugalj);
+  padding: 0 24px;
+  font-family: var(--f-naslov);
+  font-weight: 700;
+  font-size: clamp(80px, 12vw, 170px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(246, 243, 236, 0.5);
+  letter-spacing: 0.02em;
+}
+
+.dog {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 120px;
+  align-items: center;
+  margin-bottom: 120px;
+}
+
+.dog--desno .dog__tekst {
+  order: 2;
+}
+
+.dog__tacka {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin: -7px 0 0 -7px;
+  background: var(--ugalj);
+  border: 2px solid var(--crvena);
+  transform: rotate(45deg);
+  transition: background 0.4s 0.3s;
+}
+
+.dog.je-vidljiv .dog__tacka {
+  background: var(--crvena);
+}
+
+.dog__datum {
+  font-family: var(--f-mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: #e05a50;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dog__rb {
+  color: rgba(246, 243, 236, 0.4);
+  padding-right: 14px;
+  border-right: 1px solid rgba(246, 243, 236, 0.2);
+}
+
+.dog__naslov {
+  font-size: clamp(30px, 3.3vw, 46px);
+  margin-bottom: 20px;
+}
+
+.dog__opis {
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgba(246, 243, 236, 0.78);
+  margin: 0;
+}
+
+.dog--lijevo .dog__tekst {
+  text-align: right;
+}
+
+.dog--lijevo .dog__datum {
+  justify-content: flex-end;
+}
+
+.dog__slika {
+  margin: 0;
+}
+
+/* ram kao na foto-papiru: tanka bijela ivica i blaga sjenka */
+.dog__ram {
+  position: relative;
+  background: #e9e3d6;
+  padding: 10px 10px 10px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  transform: rotate(-0.8deg);
+  transition: transform 0.5s;
+}
+
+.dog--desno .dog__ram {
+  transform: rotate(0.8deg);
+}
+
+.dog__slika:hover .dog__ram {
+  transform: rotate(0deg) scale(1.01);
+}
+
+.dog__ram img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: grayscale(0.35) contrast(1.05);
+  transition: filter 0.5s;
+}
+
+.dog__slika:hover img {
+  filter: none;
+}
+
+.dog__slika figcaption {
+  margin-top: 16px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(246, 243, 236, 0.6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.dog__slika figcaption a {
+  color: rgba(246, 243, 236, 0.35);
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+}
+
+.dog__slika figcaption a:hover {
+  color: var(--bijela);
+}
+
+/* ulazak pri skrolu */
+.dog .dog__tekst,
+.dog .dog__slika {
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.dog--lijevo .dog__tekst { transform: translateX(-40px); }
+.dog--lijevo .dog__slika { transform: translateX(40px); }
+.dog--desno .dog__tekst { transform: translateX(40px); }
+.dog--desno .dog__slika { transform: translateX(-40px); }
+
+.dog.je-vidljiv .dog__tekst,
+.dog.je-vidljiv .dog__slika {
+  opacity: 1;
+  transform: none;
+}
+
+.dog.je-vidljiv .dog__slika {
+  transition-delay: 0.15s;
+}
+
+/* ---------- tablet / telefon ---------- */
+
+@media (max-width: 900px) {
+  .hronologija {
+    padding: 100px 0 60px;
+  }
+
+  .sekcija-zaglavlje {
+    margin-bottom: 50px;
+  }
+
+  .vremenska-linija {
+    padding-left: 34px;
+  }
+
+  .vremenska-linija::before {
+    left: 6px;
+  }
+
+  .vremenska-linija__godina {
+    text-align: left;
+    margin: 10px 0 40px -34px;
+  }
+
+  .vremenska-linija__godina span {
+    padding: 0 12px 0 0;
+  }
+
+  .dog {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+    margin-bottom: 80px;
+  }
+
+  .dog--desno .dog__tekst {
+    order: 0;
+  }
+
+  .dog__tacka {
+    left: -28px;
+    top: 8px;
+    margin: 0;
+  }
+
+  .dog--lijevo .dog__tekst {
+    text-align: left;
+  }
+
+  .dog--lijevo .dog__datum {
+    justify-content: flex-start;
+  }
+
+  .dog--lijevo .dog__tekst,
+  .dog--desno .dog__tekst,
+  .dog--lijevo .dog__slika,
+  .dog--desno .dog__slika {
+    transform: translateY(30px);
+  }
+
+  .dog__opis {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 520px) {
+  .vremenska-linija {
+    padding-left: 26px;
+  }
+
+  .vremenska-linija__godina {
+    margin-left: -26px;
+  }
+
+  .dog__tacka {
+    left: -26px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .dog__ram {
+    padding: 7px;
+  }
+}

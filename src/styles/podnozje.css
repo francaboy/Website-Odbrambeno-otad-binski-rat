@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Podnožje
+   ========================================================================== */
+
+.podnozje {
+  background: var(--ugalj);
+  color: rgba(246, 243, 236, 0.72);
+  font-size: 16px;
+}
+
+.podnozje .podnozje__svijeca {
+  padding-top: 110px;
+  padding-bottom: 90px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  border-bottom: 1px solid rgba(246, 243, 236, 0.08);
+}
+
+.podnozje__ocilo {
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
+}
+
+.podnozje__poruka {
+  font-family: var(--f-naslov);
+  font-size: clamp(22px, 4vw, 52px);
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--bijela);
+  margin: 0;
+}
+
+.podnozje__red {
+  display: block;
+}
+
+.podnozje__red--cijeli {
+  white-space: nowrap;
+}
+
+.podnozje__izvori li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+
+.podnozje__izvori li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 8px;
+  height: 1px;
+  background: var(--crvena);
+}
+
+.podnozje__prava {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: rgba(246, 243, 236, 0.45);
+}
+
+.podnozje__autor b {
+  font-weight: 500;
+  color: rgba(246, 243, 236, 0.75);
+  border-bottom: 1px solid rgba(224, 90, 80, 0.6);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.podnozje__autor:hover b {
+  color: #e05a50;
+  border-color: #e05a50;
+}
+
+.podnozje .podnozje__mreza {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr 1.3fr;
+  gap: 60px;
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.podnozje h4 {
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  color: var(--bijela);
+  margin-bottom: 18px;
+}
+
+.podnozje ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.podnozje li {
+  margin-bottom: 8px;
+}
+
+.podnozje a {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.podnozje a:hover {
+  color: #e05a50;
+}
+
+.podnozje__dno {
+  border-top: 1px solid rgba(246, 243, 236, 0.08);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: rgba(246, 243, 236, 0.42);
+}
+
+.podnozje .podnozje__dno-unutra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.podnozje__trobojka {
+  display: flex;
+  width: 54px;
+  height: 6px;
+}
+
+.podnozje__trobojka i {
+  flex: 1;
+}
+
+.podnozje__trobojka i:nth-child(1) { background: var(--crvena); }
+.podnozje__trobojka i:nth-child(2) { background: var(--plava); }
+.podnozje__trobojka i:nth-child(3) { background: var(--bijela); }
+
+@media (max-width: 860px) {
+  .podnozje .podnozje__mreza {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .podnozje .podnozje__dno-unutra {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* na telefonu „погинулим борцима / и свим жртвама“ idu u dva reda – bez siročadi */
+@media (max-width: 600px) {
+  .podnozje__poruka {
+    font-size: 6.2vw;
+  }
+
+  .podnozje__red > span {
+    display: block;
+  }
+}

@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Uvod
+   ========================================================================== */
+
+.uvod {
+  padding: 150px 0 120px;
+  position: relative;
+  background:
+    linear-gradient(var(--papir), var(--papir)) padding-box;
+}
+
+/* tanke linije kao na papiru iz arhive */
+.uvod::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 31px,
+    rgba(28, 26, 23, 0.035) 31px,
+    rgba(28, 26, 23, 0.035) 32px
+  );
+}
+
+.uvod__mreza {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 70px;
+}
+
+.uvod__naslov {
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.98;
+  position: sticky;
+  top: 120px;
+}
+
+.uvod__naslov em {
+  color: var(--crvena);
+}
+
+.uvod__desno {
+  font-size: 19px;
+  max-width: 640px;
+}
+
+.uvod__vodeci {
+  font-size: clamp(23px, 2.3vw, 30px);
+  line-height: 1.42;
+  margin-bottom: 1.3em;
+  padding-left: 26px;
+  border-left: 3px solid var(--crvena);
+}
+
+/* prvo slovo – mali omaž starim knjigama */
+.uvod__vodeci::first-letter {
+  font-family: var(--f-naslov);
+  font-weight: 700;
+  font-size: 2.3em;
+  float: left;
+  line-height: 0.92;
+  margin: 0.06em 0.12em 0 0;
+  color: var(--crvena);
+}
+
+.uvod__desno p:not(.uvod__vodeci) {
+  color: #3b3730;
+}
+
+.brojke {
+  position: relative;
+  list-style: none;
+  margin: 100px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--mastilo);
+}
+
+.brojke li {
+  padding: 30px 30px 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brojke li + li {
+  padding-left: 30px;
+  border-left: 1px solid rgba(28, 26, 23, 0.18);
+}
+
+.brojke strong {
+  font-family: var(--f-naslov);
+  font-weight: 600;
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.brojke span {
+  font-size: 16px;
+  color: var(--siva-tamna);
+  max-width: 280px;
+}
+
+.brojke__napomena {
+  position: relative;
+  margin-top: 26px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--siva);
+}
+
+/* animacija ulaska */
+.uvod .uvod__lijevo,
+.uvod .uvod__desno,
+.uvod .brojke li {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.uvod.je-vidljiv .uvod__lijevo,
+.uvod.je-vidljiv .uvod__desno,
+.uvod.je-vidljiv .brojke li {
+  opacity: 1;
+  transform: none;
+}
+
+.uvod.je-vidljiv .uvod__desno { transition-delay: 0.12s; }
+.uvod.je-vidljiv .brojke li:nth-child(1) { transition-delay: 0.25s; }
+.uvod.je-vidljiv .brojke li:nth-child(2) { transition-delay: 0.35s; }
+.uvod.je-vidljiv .brojke li:nth-child(3) { transition-delay: 0.45s; }
+
+@media (max-width: 900px) {
+  .uvod {
+    padding: 100px 0 90px;
+  }
+
+  .uvod__mreza {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .uvod__naslov {
+    position: static;
+  }
+
+  .brojke {
+    grid-template-columns: 1fr;
+    margin-top: 70px;
+  }
+
+  .brojke li,
+  .brojke li + li {
+    padding: 24px 0;
+    border-left: 0;
+    border-bottom: 1px solid rgba(28, 26, 23, 0.18);
+    flex-direction: row;
+    align-items: baseline;
+    gap: 20px;
+  }
+
+  .brojke strong {
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 520px) {
+  .omotac {
+    padding: 0 22px;
+  }
+
+  .uvod__desno {
+    font-size: 17px;
+  }
+
+  .uvod__vodeci {
+    padding-left: 18px;
+  }
+
+  .brojke li,
+  .brojke li + li {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

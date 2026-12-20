@@ -1,0 +1,410 @@
+@import './hero.css';
+@import './uvod.css';
+@import './hronologija.css';
+@import './galerija.css';
+@import './podnozje.css';
+
+/* ==========================================================================
+   Osnova – boje, tipografija, reset
+   Paleta je namjerno svedena: ugljeno crna, papir, krv/crvena trobojke.
+   ========================================================================== */
+
+:root {
+  --ugalj: #121110;
+  --ugalj-2: #1b1a18;
+  --ugalj-3: #26241f;
+  --papir: #efe9dd;
+  --papir-2: #e4dccb;
+  --mastilo: #1c1a17;
+  --siva: #8c867a;
+  --siva-tamna: #5d584f;
+  --crvena: #b3261e;
+  --crvena-tamna: #8a1c16;
+  --plava: #1f3a6b;
+  --bijela: #f6f3ec;
+
+  --f-naslov: 'Oswald', 'Arial Narrow', sans-serif;
+  --f-tekst: 'PT Serif', Georgia, serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --sirina: 1240px;
+  --nav-h: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--papir);
+  color: var(--mastilo);
+  font-family: var(--f-tekst);
+  font-size: 18px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ćirilični kurziv u većini fontova nema srpske oblike (б, г, д, п, т) pa ga izbjegavamo */
+em,
+i {
+  font-style: normal;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--f-naslov);
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0 0 1.1em;
+}
+
+::selection {
+  background: var(--crvena);
+  color: var(--bijela);
+}
+
+:focus-visible {
+  outline: 2px solid var(--crvena);
+  outline-offset: 3px;
+}
+
+.omotac {
+  width: 100%;
+  max-width: var(--sirina);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.oznaka {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crvena);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.oznaka::before {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+}
+
+.oznaka--svijetla {
+  color: #e05a50;
+}
+
+/* ---------- dugmad ---------- */
+
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px 14px;
+  font-family: var(--f-naslov);
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border: 1px solid rgba(246, 243, 236, 0.55);
+  color: var(--bijela);
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.dugme:hover {
+  background: var(--bijela);
+  color: var(--ugalj);
+  border-color: var(--bijela);
+}
+
+.dugme--puno {
+  background: var(--crvena);
+  border-color: var(--crvena);
+}
+
+.dugme--puno:hover {
+  background: var(--crvena-tamna);
+  border-color: var(--crvena-tamna);
+  color: var(--bijela);
+}
+
+/* ---------- zaglavlja sekcija ---------- */
+
+.sekcija-zaglavlje {
+  max-width: 760px;
+  margin-bottom: 80px;
+}
+
+.sekcija-zaglavlje h2 {
+  font-size: clamp(36px, 5.2vw, 68px);
+  margin-bottom: 26px;
+}
+
+.sekcija-zaglavlje__uvod {
+  font-size: 19px;
+  max-width: 560px;
+  color: var(--siva);
+}
+
+.sekcija-zaglavlje--centar {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.sekcija-zaglavlje--centar h2 {
+  text-wrap: balance;
+}
+
+.sekcija-zaglavlje--centar .oznaka {
+  justify-content: center;
+}
+
+.sekcija-zaglavlje--centar .oznaka::after {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+}
+
+.sekcija-zaglavlje--centar .sekcija-zaglavlje__uvod {
+  margin-left: auto;
+  margin-right: auto;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   Navigacija
+   ========================================================================== */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--nav-h);
+  color: var(--bijela);
+  transition: background 0.35s, height 0.35s, box-shadow 0.35s;
+}
+
+.nav--puna {
+  background: rgba(18, 17, 16, 0.94);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  --nav-h: 62px;
+}
+
+.nav__unutra {
+  height: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nav__znak {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  font-family: var(--f-naslov);
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.nav__znak svg {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+.nav__znak b {
+  font-weight: 600;
+  color: #e05a50;
+}
+
+.nav__linkovi {
+  display: flex;
+  gap: 34px;
+}
+
+.nav__linkovi a {
+  font-family: var(--f-naslov);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  position: relative;
+  padding: 6px 0;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+.nav__linkovi a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--crvena);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.nav__linkovi a:hover {
+  opacity: 1;
+}
+
+.nav__linkovi a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav__burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.nav__burger span {
+  position: absolute;
+  left: 9px;
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.3s, top 0.3s;
+}
+
+.nav__burger span:first-child {
+  top: 15px;
+}
+
+.nav__burger span:last-child {
+  top: 23px;
+}
+
+.nav--otvorena .nav__burger span:first-child {
+  top: 19px;
+  transform: rotate(45deg);
+}
+
+.nav--otvorena .nav__burger span:last-child {
+  top: 19px;
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 860px) {
+  /* backdrop-filter pravi novi containing block, pa se fixed meni „zaglavi“ u visini headera –
+     na mobilnom ga isključujemo i koristimo pun tamni background */
+  .nav--puna {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(18, 17, 16, 0.97);
+  }
+
+  .nav__burger {
+    display: block;
+  }
+
+  .nav__linkovi {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 1;
+    background: var(--ugalj);
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 32px;
+    gap: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .nav__linkovi a {
+    font-size: 40px;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px 0;
+  }
+
+  .nav__linkovi a::after {
+    display: none;
+  }
+
+  .nav--otvorena .nav__linkovi {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav__znak span {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav__znak span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
